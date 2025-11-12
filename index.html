@@ -6,250 +6,6 @@
     <title>Udulee Nayanamali - Portfolio</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="style/style.css">
-    <style>
-        /* Apply a basic reset and box-sizing */
-        *,
-        *::before,
-        *::after {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
-            color: #fff;
-            min-height: 100vh;
-        }
-
-        /* Navigation */
-        nav {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            padding: 20px 50px;
-            background: rgba(0, 0, 0, 0.3);
-            backdrop-filter: blur(10px);
-        }
-
-        nav ul {
-            display: flex;
-            list-style: none;
-            gap: 40px;
-        }
-
-        nav a {
-            color: #fff;
-            text-decoration: none;
-            font-size: 16px;
-            font-weight: 500;
-            transition: color 0.3s;
-            position: relative;
-        }
-
-        nav a:hover {
-            color: #4a9eff;
-        }
-
-        nav a::after {
-            content: '';
-            position: absolute;
-            bottom: -5px;
-            left: 0;
-            width: 0;
-            height: 2px;
-            background: #4a9eff;
-            transition: width 0.3s;
-        }
-
-        nav a:hover::after {
-            width: 100%;
-        }
-
-        /* Hero Section */
-        .hero {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 80px 100px;
-            max-width: 1400px;
-            margin: 0 auto;
-            gap: 60px;
-        }
-
-        .hero-content {
-            flex: 1;
-            max-width: 600px;
-        }
-
-        .hero-content h1 {
-            font-size: 48px;
-            font-style: italic;
-            line-height: 1.2;
-            margin-bottom: 30px;
-            background: linear-gradient(135deg, #fff 0%, #a0c4ff 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        .hero-content p {
-            font-size: 16px;
-            line-height: 1.8;
-            color: #d0d0d0;
-            margin-bottom: 40px;
-        }
-
-        .hero-content p strong {
-            color: #fff;
-        }
-
-        /* Social Icons */
-        .social-icons {
-            display: flex;
-            gap: 15px;
-            flex-wrap: wrap;
-        }
-
-        .social-icons a {
-            width: 45px;
-            height: 45px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border-radius: 10px;
-            text-decoration: none;
-            font-size: 22px;
-            transition: all 0.3s;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .social-icons a::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(255, 255, 255, 0.1);
-            transform: translateY(100%);
-            transition: transform 0.3s;
-        }
-
-        .social-icons a:hover::before {
-            transform: translateY(0);
-        }
-
-        .social-icons a:hover {
-            transform: translateY(-5px);
-        }
-
-        .facebook {
-            background: #1877f2;
-            color: #fff;
-        }
-
-        .whatsapp {
-            background: #25d366;
-            color: #fff;
-        }
-
-        .gmail {
-            background: #ea4335;
-            color: #fff;
-        }
-
-        .github {
-            background: #333;
-            color: #fff;
-        }
-
-        .instagram {
-            background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
-            color: #fff;
-        }
-
-        .tiktok {
-            background: #000;
-            color: #fff;
-        }
-
-        /* Profile Image */
-        .hero-image {
-            flex: 0 0 400px;
-            position: relative;
-        }
-
-        .hero-image img {
-            width: 100%;
-            height: auto;
-            border-radius: 50%;
-            border: 8px solid rgba(74, 158, 255, 0.3);
-            box-shadow: 0 20px 60px rgba(74, 158, 255, 0.4);
-            transition: transform 0.3s;
-        }
-
-        .hero-image:hover img {
-            transform: scale(1.05);
-        }
-
-        /* Decorative Elements */
-        .hero::before {
-            content: '';
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            width: 500px;
-            height: 500px;
-            background: radial-gradient(circle, rgba(74, 158, 255, 0.15) 0%, transparent 70%);
-            transform: translate(-50%, -50%);
-            pointer-events: none;
-            z-index: -1;
-        }
-
-        /* Responsive Design */
-        @media (max-width: 1024px) {
-            .hero {
-                padding: 60px 50px;
-                gap: 40px;
-            }
-
-            .hero-image {
-                flex: 0 0 300px;
-            }
-        }
-
-        @media (max-width: 768px) {
-            nav {
-                padding: 15px 20px;
-            }
-
-            nav ul {
-                gap: 20px;
-                font-size: 14px;
-            }
-
-            .hero {
-                flex-direction: column-reverse;
-                padding: 40px 30px;
-                text-align: center;
-            }
-
-            .hero-content h1 {
-                font-size: 36px;
-            }
-
-            .hero-image {
-                flex: 0 0 250px;
-            }
-
-            .social-icons {
-                justify-content: center;
-            }
-        }
-    </style>
 </head>
 <body>
 <nav>
@@ -257,8 +13,8 @@
         <li><a href="#hero">Home</a></li>
         <li><a href="#about">About</a></li>
         <li><a href="#Projects">Project</a></li>
+        <li><a href="#Assignments">Assignments</a></li>
         <li><a href="#skills">Skills</a></li>
-        <li><a href="#programs">Programs</a></li>
         <li><a href="#gallery">Gallery</a></li>
         <li><a href="#contact">Contact</a></li>
     </ul>
@@ -266,22 +22,36 @@
 
 <section class="hero" id="hero">
     <div class="hero-content">
-        <h1>Hellow! I'm Udulee Nayanamali</h1>
-        <p>
-            <strong>A passionate developer specializing in modern, user-friendly web applications using React and
-                Node.js.</strong> Focused on simplicity, functionality, and clean design. Experienced in creating
-            projects like real-time chat apps and pet care management platforms, combining intuitive interfaces with
-            efficient backend systems.
-        </p>
+        <h1>Hellow! I'm Udulee Nayanamali........</h1>
+        <br>
+        <h1>Welcome to My Portfolio</h1>
+
+
         <div class="social-icons">
-            <a href="#" class="facebook" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
-            <a href="http://wa.me/+94741472514" class="whatsapp" aria-label="WhatsApp"><i
+            <a href="http://wa.me/+94741472514" target="_blank" class="whatsapp" aria-label="WhatsApp"><i
                     class="fab fa-whatsapp"></i></a>
             <a href="http://www.uduleenayanamalee.lk" class="gmail" aria-label="Gmail"><i class="far fa-envelope"></i></a>
             <a href="https://github.com/udulee" target="_blank" class="github" aria-label="GitHub"><i
                     class="fab fa-github"></i></a>
-            <!--            <a href="#" class="instagram" aria-label="Instagram"><i class="fab fa-instagram"></i></a>-->
-            <a href="#" class="tiktok" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+            <a href="https://www.linkedin.com/feed/" target="_blank" class="linkedin" aria-label="Linkedin"><i class="fab fa-linkedin"></i></a>
+            <a href="https://web.telegram.org/a/" target="_blank" class="telegram" aria-label="telegram"><i class="fab fa-telegram"></i></a>
+
+        </div>
+    </div>
+    <div class="hero-image">
+        <img src="images/heroImage.jpg" alt="Udulee Nayanamali">
+    </div>
+</section>
+
+<h2 style="padding-left: 20px;">about</h2>
+<section class="about" id="about">
+    <div class="about-content">
+        <h1>Hellow! I'm Udulee Nayanamali</h1>
+        <p>
+            <strong>Hi! I’m Udulee Nayanamali, a passionate Software Engineer dedicated to building innovative, efficient, and user-friendly applications. I enjoy turning complex problems into simple, elegant solutions through clean code and creative thinking.
+                With experience in Java, JavaFX, web technologies, and database management, I specialize in developing scalable systems and intuitive interfaces. I love learning new tools and frameworks, improving performance, and contributing to meaningful projects that make a real impact.
+                I believe in continuous growth, teamwork, and writing code that not only works — but also inspires.</strong>
+        </p>
             <div class="resume-download">
                 <button class="button">
                     <svg class="saveicon" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24" fill="none"
@@ -292,15 +62,61 @@
                     download
                 </button>
             </div>
-        </div>
     </div>
-    <div class="hero-image">
+    <div class="about-image">
         <img src="images/heroImage.jpg" alt="Udulee Nayanamali">
     </div>
 </section>
 
+
+<section class="education" id="education">
+    <h2 class="heading">Education</h2>
+
+    <div class="timeline-items">
+        <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-date">2017 - 2019</div>
+            <div class="timeline-content">
+                <h3>Primary Education</h3>
+                <p>
+                    A/Ranajayapura M.V<br/>
+                    G.C.E (Ordinary Level) Examination with ICT<br/>
+                    <b>One "A" passes,three "B" passes,Five "C" passes</b>
+                </p>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-date">2019 - 2022 (2023)</div>
+            <div class="timeline-content">
+                <h3>Secondary Education</h3>
+                <p>
+                    A/Ganthiriyagama national college<br/>
+                    G.C.E (Advance Level) Examination Commerce Stream<br/>
+                    <b>“Three “C” passes </b>
+                </p>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-date">2024 - 2025</div>
+            <div class="timeline-content">
+                <h3>Foundation</h3>
+                <p>
+                    IJSE | Institute of Software Engineering<br/>
+                    GDSE - Leading to BSc (Hons) in Computer Science<br/>
+                    <b>Lerning Now</b>
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<h2 style="padding-left: 20px;">projects</h2>
 <section id="Projects">
-    <h2 style="padding-left: 20px;">projects</h2>
+
     <div class="projects">
         <div class="project-card">
             <div class="tilt">
@@ -310,14 +126,9 @@
                 </div>
             </div>
             <div class="info">
-                <h2 class="title"> Mushroom farming & selling</h2>
-                <p class="desc">This project is focused on developing
-                    a comprehensive system for managing
-                    the operations of a mushroom cultivation
-                    company. The main goal is to streamline the
-                    company’s processes and improve efficiency,
-                    especially within its science laboratory and
-                    production management.</p>
+                <h2 class="title"> Mushroom farming & selling (MVC Architecture)</h2>
+                <p class="desc">The mushroom project uses MVC, separating the View (UI), Controller (logic), and Model (data) for easy management and updates.</p>
+                <a href="https://github.com/udulee/mushroom-farm" target="_blank" class="github" aria-label="GitHub"><i class="fab fa-github"></i></a>
             </div>
         </div>
     </div>
@@ -326,43 +137,103 @@
         <div class="project-card">
             <div class="tilt">
                 <div class="img">
-                    <img src="images/image01.jpeg">
+                    <img src="images/mushroom2.0.jpg">
                 </div>
             </div>
             <div class="info">
-                <h2 class="title"> Mushroom farming & selling</h2>
-                <p class="desc">This project is focused on developing
-                    a comprehensive system for managing
-                    the operations of a mushroom cultivation
-                    company. The main goal is to streamline the
-                    company’s processes and improve efficiency,
-                    especially within its science laboratory and
-                    production management.</p>
+                <h2 class="title"> Mushroom farming & selling(Layered Architecture)</h2>
+                <p class="desc">It divides the system into layers like Controller, Model, DTO, and Database, ensuring clear structure and smooth data flow.</p>
+                <a href="https://github.com/udulee/mushroomProjectLayered" target="_blank" class="github" aria-label="GitHub"><i
+                        class="fab fa-github"></i></a>
             </div>
         </div>
     </div>
+
     <div class="projects">
         <div class="project-card">
             <div class="tilt">
                 <div class="img">
-                    <img src="images/image01.jpeg"
+                    <img src="images/chat_app.png"
                          alt="Premium Laptop">
                 </div>
             </div>
             <div class="info">
-                <h2 class="title"> Mushroom farming & selling</h2>
-                <p class="desc">This project is focused on developing
-                    a comprehensive system for managing
-                    the operations of a mushroom cultivation
-                    company. The main goal is to streamline the
-                    company’s processes and improve efficiency,
-                    especially within its science laboratory and
-                    production management.</p>
+                <h2 class="title"> Chat Application</h2>
+                <p class="desc">A chat application enables real-time text communication between users over the internet.They use protocols like WebSocket for fast message delivery. These apps provide instant, low-cost communication, support collaboration in workplaces, and continue to evolve with AI, integrations, and advanced features.</p>
+                <a href="https://github.com/udulee/Chat_Room" target="_blank" class="github" aria-label="GitHub"><i
+                        class="fab fa-github"></i></a>
             </div>
         </div>
     </div>
 
 </section>
+
+
+
+<!--<h2 style="padding-left: 20px;">Assignments</h2>-->
+<!--<section id="Assignments">-->
+<!--    <div class="assignments">-->
+<!--        <div class="assignment-card">-->
+<!--            <div class="tilt">-->
+<!--                <div class="img">-->
+<!--                    <img src="images/image01.jpeg">-->
+
+<!--                </div>-->
+<!--            </div>-->
+<!--            <div class="info">-->
+<!--                <h2 class="title"> Mushroom farming & selling</h2>-->
+<!--                <p class="desc">This project is focused on developing-->
+<!--                    a comprehensive system for managing-->
+<!--                    the operations of a mushroom cultivation-->
+<!--                    company. The main goal is to streamline the-->
+<!--                    company’s processes and improve efficiency,-->
+<!--                    especially within its science laboratory and-->
+<!--                    production management.</p>-->
+<!--            </div>-->
+<!--        </div>-->
+<!--    </div>-->
+
+<!--    <div class="assignments">-->
+<!--        <div class="assignment-card">-->
+<!--            <div class="tilt">-->
+<!--                <div class="img">-->
+<!--                    <img src="images/image01.jpeg">-->
+<!--                </div>-->
+<!--            </div>-->
+<!--            <div class="info">-->
+<!--                <h2 class="title"> Mushroom farming & selling</h2>-->
+<!--                <p class="desc">This project is focused on developing-->
+<!--                    a comprehensive system for managing-->
+<!--                    the operations of a mushroom cultivation-->
+<!--                    company. The main goal is to streamline the-->
+<!--                    company’s processes and improve efficiency,-->
+<!--                    especially within its science laboratory and-->
+<!--                    production management.</p>-->
+<!--            </div>-->
+<!--        </div>-->
+<!--    </div>-->
+<!--    <div class="assignments">-->
+<!--        <div class="assignment-card">-->
+<!--            <div class="tilt">-->
+<!--                <div class="img">-->
+<!--                    <img src="images/image01.jpeg"-->
+<!--                         alt="Premium Laptop">-->
+<!--                </div>-->
+<!--            </div>-->
+<!--            <div class="info">-->
+<!--                <h2 class="title"> Mushroom farming & selling</h2>-->
+<!--                <p class="desc">This project is focused on developing-->
+<!--                    a comprehensive system for managing-->
+<!--                    the operations of a mushroom cultivation-->
+<!--                    company. The main goal is to streamline the-->
+<!--                    company’s processes and improve efficiency,-->
+<!--                    especially within its science laboratory and-->
+<!--                    production management.</p>-->
+<!--            </div>-->
+<!--        </div>-->
+<!--    </div>-->
+
+<!--</section>-->
 
 <section class="skills-section" id="skills">
     <h2 class="section-title">Skill</h2>
@@ -370,7 +241,7 @@
     <div class="skills-container">
         <div class="skill-row">
             <div class="skill-logo no-bg">
-                <img src="https://i.ibb.co/pwnLz6b/Java-FX-logo.png" alt="JavaFX Logo">
+                <img src="images/javafx.png" alt="JavaFX Logo">
             </div>
         </div>
 
