@@ -1,83 +1,805 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Udulee Nayanamali | Software Developer Portfolio</title>
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --bg: #070707;
+            --surface: #111111;
+            --text: #f5f5f5;
+            --muted: #a5a5a5;
+            --primary: #9b7cff;
+            --primary-soft: #211b36;
+            --border: #292929;
+            --shadow: 0 18px 50px rgba(45, 38, 90, .09);
+            --radius: 22px;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: Inter, Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+        a { text-decoration: none; color: inherit; }
+        img { max-width: 100%; display: block; }
+
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(7,7,7,.88);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid rgba(232,230,240,.1);
+        }
+        .nav-container {
+            max-width: 1120px;
+            margin: auto;
+            min-height: 72px;
+            padding: 0 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .logo {
+            font-size: 21px;
+            font-weight: 800;
+            letter-spacing: -.5px;
+        }
+        .logo span { color: var(--primary); }
+        .nav-links {
+            display: flex;
+            gap: 26px;
+            list-style: none;
+            font-size: 14px;
+            font-weight: 600;
+            color: #a9a6b6;
+        }
+        .nav-links a:hover { color: var(--primary); }
+        .menu-toggle {
+            display: none;
+            border: 0;
+            background: transparent;
+            color: var(--text);
+            font-size: 25px;
+            cursor: pointer;
+        }
+
+        section { scroll-margin-top: 90px; }
+        .container { max-width: 1120px; margin: auto; padding: 0 24px; }
+
+        .hero {
+            max-width: 1120px;
+            margin: auto;
+            min-height: 620px;
+            padding: 80px 24px 70px;
+            display: grid;
+            grid-template-columns: 1.15fr .85fr;
+            align-items: center;
+            gap: 70px;
+        }
+        .eyebrow {
+            display: inline-flex;
+            padding: 8px 14px;
+            border-radius: 999px;
+            background: var(--primary-soft);
+            color: var(--primary);
+            font-size: 13px;
+            font-weight: 800;
+            margin-bottom: 18px;
+        }
+        .hero h1 {
+            font-size: clamp(38px, 5.6vw, 66px);
+            line-height: 1.06;
+            letter-spacing: -2.5px;
+            max-width: 700px;
+        }
+        .hero h1 span { color: var(--primary); }
+        .hero p {
+            margin: 24px 0 30px;
+            max-width: 620px;
+            color: var(--muted);
+            font-size: 17px;
+        }
+        .hero-actions {
+            display: flex;
+            gap: 13px;
+            flex-wrap: wrap;
+        }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 13px 20px;
+            border-radius: 12px;
+            font-weight: 750;
+            border: 1px solid var(--border);
+            transition: .2s ease;
+        }
+        .btn-primary { background: var(--primary); color: white; border-color: var(--primary); }
+        .btn-secondary { background: var(--surface); color: var(--text); }
+        .btn:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+
+        .hero-card {
+            position: relative;
+            min-height: 400px;
+            border-radius: 34px;
+            background: linear-gradient(145deg, #171327, #0d0d0d);
+            box-shadow: var(--shadow);
+            display: grid;
+            place-items: center;
+            overflow: hidden;
+            border: 1px solid var(--border);
+        }
+        .hero-card::before,
+        .hero-card::after {
+            content: "";
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(108,77,246,.12);
+        }
+        .hero-card::before { width: 220px; height: 220px; top: -60px; right: -40px; }
+        .hero-card::after { width: 160px; height: 160px; bottom: -55px; left: -35px; }
+        .profile-photo {
+            width: 260px;
+            height: 315px;
+            object-fit: cover;
+            border-radius: 26px;
+            position: relative;
+            z-index: 2;
+            box-shadow: 0 25px 55px rgba(48,40,90,.35);
+            background: #1b1730;
+        }
+        .floating-tag {
+            position: absolute;
+            z-index: 3;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 12px 15px;
+            box-shadow: var(--shadow);
+            font-size: 13px;
+            font-weight: 750;
+        }
+        .tag-one { top: 45px; left: 15px; }
+        .tag-two { right: 15px; bottom: 60px; }
+
+        .social-icons {
+            display: flex;
+            gap: 11px;
+            margin-top: 24px;
+        }
+        .social-icons a {
+            width: 40px;
+            height: 40px;
+            border: 1px solid var(--border);
+            background: var(--surface);
+            border-radius: 12px;
+            display: grid;
+            place-items: center;
+            color: #b1adbf;
+            transition: .2s;
+        }
+        .social-icons a:hover { color: var(--primary); transform: translateY(-3px); }
+
+        .section { padding: 95px 0; }
+        .section-head { margin-bottom: 42px; }
+        .section-kicker {
+            color: var(--primary);
+            font-size: 13px;
+            font-weight: 850;
+            text-transform: uppercase;
+            letter-spacing: 1.6px;
+        }
+        .section-title {
+            font-size: clamp(30px, 3.6vw, 44px);
+            letter-spacing: -1.3px;
+            margin-top: 7px;
+        }
+        .section-subtitle {
+            color: var(--muted);
+            max-width: 650px;
+            margin-top: 10px;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 0.9fr;
+            gap: 55px;
+            align-items: center;
+        }
+        .about-copy p { color: var(--muted); margin-bottom: 18px; }
+        .about-highlights {
+            display: grid;
+            grid-template-columns: repeat(2,1fr);
+            gap: 14px;
+            margin-top: 25px;
+        }
+        .highlight {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 18px;
+        }
+        .highlight strong { display: block; font-size: 15px; }
+        .highlight span { color: var(--muted); font-size: 13px; }
+
+        .status-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 25px;
+            padding: 30px;
+        }
+        .status-card .project-tag {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 999px;
+            background: var(--primary-soft);
+            color: var(--primary);
+            font-size: 11px;
+            font-weight: 800;
+            margin-bottom: 14px;
+        }
+        .status-card h3 { font-size: 21px; margin-bottom: 12px; }
+        .status-list { display: grid; gap: 12px; }
+        .status-list li { list-style: none; color: var(--muted); font-size: 14px; display: flex; gap: 10px; align-items: flex-start; }
+        .status-list li i { color: var(--primary); margin-top: 3px; }
+
+        .process {
+            display: grid;
+            grid-template-columns: repeat(4,1fr);
+            gap: 16px;
+        }
+        .process-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(45,38,90,.04);
+        }
+        .process-number {
+            width: 42px; height: 42px;
+            border-radius: 13px;
+            display: grid; place-items: center;
+            background: var(--primary-soft);
+            color: var(--primary);
+            font-weight: 900;
+            margin-bottom: 20px;
+        }
+        .process-card p { color: var(--muted); font-size: 14px; margin-top: 7px; }
+
+        .education-list{display:grid;gap:16px}
+        .education-card{display:grid;grid-template-columns:145px 58px 1fr;gap:22px;align-items:center;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:24px;transition:.25s}
+        .education-card:hover{transform:translateY(-4px);border-color:#3b315d;box-shadow:var(--shadow)}
+        .education-year{color:var(--primary);font-weight:800;font-size:14px}
+        .education-icon{width:52px;height:52px;border-radius:15px;display:grid;place-items:center;background:var(--primary-soft);color:var(--primary);font-size:20px}
+        .education-type{color:var(--primary);font-size:11px;font-weight:850;letter-spacing:1.2px}
+        .education-content h3{font-size:20px;margin:3px 0}
+        .education-place{color:#ddd;font-weight:650;font-size:14px}
+        .education-content p:last-child{color:var(--muted);font-size:14px;margin-top:5px}
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(2,1fr);
+            gap: 24px;
+        }
+        .project-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 25px;
+            overflow: hidden;
+            transition: .25s;
+        }
+        .project-card:hover { transform: translateY(-6px); box-shadow: var(--shadow); }
+        .project-image {
+            height: 190px;
+            overflow: hidden;
+            background: linear-gradient(145deg, #17132a, #0d0d0d);
+            display: grid;
+            place-items: center;
+            position: relative;
+        }
+        .project-image i {
+            font-size: 46px;
+            color: var(--primary);
+            opacity: .85;
+        }
+        .project-content { padding: 24px; }
+        .project-tag {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 999px;
+            background: var(--primary-soft);
+            color: var(--primary);
+            font-size: 11px;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+        .project-content h3 { font-size: 21px; }
+        .project-content p { color: var(--muted); margin: 8px 0 14px; font-size: 14px; }
+        .project-links { display: flex; gap: 16px; flex-wrap: wrap; }
+        .project-link { color: var(--primary); font-weight: 800; font-size: 13px; }
+        .project-stack { color: var(--muted); font-size: 12.5px; margin-top: 14px; }
+        .project-stack b { color: var(--text); font-weight: 700; }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(4,1fr);
+            gap: 14px;
+        }
+        .skill {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 17px;
+            padding: 19px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 750;
+            font-size: 14px;
+        }
+        .skill i { color: var(--primary); font-size: 20px; width: 22px; }
+
+        .skills-category {
+            margin-bottom: 34px;
+        }
+        .skills-category h4 {
+            color: var(--muted);
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 14px;
+            font-weight: 700;
+        }
+
+        .contact-box {
+            background: #211c36;
+            color: white;
+            border-radius: 30px;
+            padding: 55px;
+            display: grid;
+            grid-template-columns: .9fr 1.1fr;
+            gap: 50px;
+        }
+        .contact-box p { color: #c6c2d1; margin-top: 12px; }
+        .contact-info { margin-top: 25px; display: grid; gap: 12px; }
+        .contact-info a { color: #e9e6f2; display: flex; align-items: center; gap: 10px; }
+        .contact-form { display: grid; gap: 12px; }
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            border: 1px solid #3b354f;
+            background: #2b2542;
+            color: white;
+            border-radius: 12px;
+            padding: 14px;
+            outline: none;
+            font: inherit;
+        }
+        .contact-form textarea { min-height: 130px; resize: vertical; }
+        .contact-form input:focus,
+        .contact-form textarea:focus { border-color: #8c78ff; }
+        .contact-form button {
+            border: 0;
+            cursor: pointer;
+            padding: 14px;
+            border-radius: 12px;
+            background: var(--primary);
+            color: white;
+            font-weight: 800;
+        }
+
+        footer {
+            text-align: center;
+            padding: 35px 20px;
+            color: var(--muted);
+            font-size: 13px;
+            border-top: 1px solid var(--border);
+        }
+
+        @media (max-width: 850px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 72px; left: 0; right: 0;
+                background: var(--surface);
+                padding: 22px;
+                flex-direction: column;
+                border-bottom: 1px solid var(--border);
+            }
+            .nav-links.active { display: flex; }
+            .menu-toggle { display: block; }
+            .hero, .about-grid, .contact-box { grid-template-columns: 1fr; }
+            .hero { padding-top: 55px; gap: 35px; }
+            .process { grid-template-columns: repeat(2,1fr); }
+            .skills-grid { grid-template-columns: repeat(2,1fr); }
+        }
+
+        @media (max-width: 560px) {
+            .projects-grid, .process, .skills-grid, .about-highlights {
+                grid-template-columns: 1fr;
+            }
+            .education-card { grid-template-columns: 1fr; gap: 10px; }
+            .hero h1 { letter-spacing: -1.5px; }
+            .contact-box { padding: 30px 22px; }
+            .hero-card { min-height: 340px; }
+            .profile-photo { width: 210px; height: 260px; }
+        }
+    </style>
 </head>
+
 <body>
+
 <nav class="navbar">
     <div class="nav-container">
+        <a href="#home" class="logo">Udulee<span>.</span></a>
+
+        <button class="menu-toggle" id="menu-toggle" aria-label="Open menu">☰</button>
+
         <ul class="nav-links" id="nav-links">
+            <li><a href="#home">Home</a></li>
             <li><a href="#about">About</a></li>
+            <li><a href="#education">Education</a></li>
+            <li><a href="#projects">Projects</a></li>
             <li><a href="#skills">Skills</a></li>
             <li><a href="#contact">Contact</a></li>
         </ul>
     </div>
 </nav>
 
+<main>
+
+    <!-- HERO -->
+    <section class="hero" id="home">
+        <div>
+            <div class="eyebrow">SOFTWARE DEVELOPER • SOFTWARE ENGINEERING UNDERGRADUATE</div>
+
+            <h1>Building reliable software, from <span>database to deployment.</span></h1>
+
+            <p>
+                Hi, I'm Udulee Nayanamali — a Software Engineering undergraduate pursuing an HND, with hands-on
+                experience building web and mobile applications using Java, Spring Boot, React Native, JavaScript,
+                MySQL, and Firebase. Currently seeking a Software Developer internship.
+            </p>
+
+            <div class="hero-actions">
+                <a href="#projects" class="btn btn-primary">
+                    View My Work <i class="fas fa-arrow-right"></i>
+                </a>
+                <a href="#contact" class="btn btn-secondary">
+                    Let's Talk
+                </a>
+            </div>
 
             <div class="social-icons">
+                <a href="https://github.com/udulee" target="_blank" aria-label="GitHub">
+                    <i class="fab fa-github"></i>
+                </a>
+                <a href="https://www.linkedin.com/in/udulee-nayanamali" target="_blank" aria-label="LinkedIn">
+                    <i class="fab fa-linkedin-in"></i>
+                </a>
+                <a href="https://wa.me/94714725140" target="_blank" aria-label="WhatsApp">
+                    <i class="fab fa-whatsapp"></i>
+                </a>
             </div>
         </div>
+
+        <div class="hero-card">
+            <div class="floating-tag tag-one">{ } Clean, working code</div>
+            <img class="profile-photo" src="images/heroImage.jpg" alt="Udulee Nayanamali">
+            <div class="floating-tag tag-two">⚡ Full-stack builder</div>
         </div>
     </section>
+
+    <!-- ABOUT -->
+    <section class="section" id="about">
+        <div class="container about-grid">
+            <div class="about-copy">
+                <div class="section-kicker">About me</div>
+                <h2 class="section-title">I like taking an idea from schema to screen.</h2>
 
                 <p>
+                    I'm a Software Engineering undergraduate currently pursuing an HND in Software Engineering at
+                    the Institute of Information Technology, Sri Lanka. I've built full-stack web applications and
+                    cross-platform mobile apps, working across the frontend, backend, and database layers.
                 </p>
                 <p>
+                    I have strong problem-solving skills and a keen interest in building reliable, user-focused
+                    software. I'm currently looking for a Software Developer internship to apply what I've learned
+                    and grow in a real engineering environment.
                 </p>
+
+                <div class="about-highlights">
+                    <div class="highlight">
+                        <strong>Backend</strong>
+                        <span>Java, Spring Boot, Node.js</span>
                     </div>
+                    <div class="highlight">
+                        <strong>Frontend</strong>
+                        <span>React.js, React Native, Bootstrap</span>
                     </div>
+                    <div class="highlight">
+                        <strong>Database</strong>
+                        <span>MySQL, MongoDB, Firebase</span>
                     </div>
+                    <div class="highlight">
+                        <strong>Practices</strong>
+                        <span>REST APIs, JWT Auth, MVC, Git</span>
                     </div>
                 </div>
             </div>
 
-            </div>
-        </div>
-                </p>
-            </div>
-                </div>
-                </div>
-                </div>
-                </div>
-            </div>
-        </div>
-            </div>
-                    </div>
-                    </div>
+            <div class="status-card">
+                <span class="project-tag">CURRENTLY</span>
+                <h3>Quick facts</h3>
+                <ul class="status-list">
+                    <li><i class="fas fa-graduation-cap"></i> Pursuing HND in Software Engineering (2024–2026)</li>
+                    <li><i class="fas fa-code"></i> Working across Java/Spring Boot, MERN, and React Native/Firebase</li>
+                    <li><i class="fas fa-briefcase"></i> Seeking a Software Developer internship</li>
+                    <li><i class="fas fa-language"></i> Sinhala (native), English (professional working proficiency)</li>
+                </ul>
             </div>
         </div>
     </section>
 
-            </div>
-                        </div>
-                    </div>
-                        </div>
-                    </div>
-                        </div>
-                    </div>
-                        </div>
-                    </div>
-            </div>
-        </div>
-    </section>
-
+    <!-- PROCESS -->
+    <section class="section" id="process">
         <div class="container">
+            <div class="section-head">
+                <div class="section-kicker">How I build</div>
+                <h2 class="section-title">My approach to a project</h2>
+                <p class="section-subtitle">
+                    A simple process that keeps the codebase clean and the end user in mind.
+                </p>
             </div>
+
+            <div class="process">
+                <div class="process-card">
+                    <div class="process-number">01</div>
+                    <h3>Plan</h3>
+                    <p>Understand requirements, model the data, and sketch out the architecture.</p>
                 </div>
-            </div>
+                <div class="process-card">
+                    <div class="process-number">02</div>
+                    <h3>Build</h3>
+                    <p>Implement the frontend, backend, and API layer with clean, MVC-structured code.</p>
                 </div>
-            </div>
+                <div class="process-card">
+                    <div class="process-number">03</div>
+                    <h3>Test</h3>
+                    <p>Verify functionality and API behaviour with Postman and manual testing.</p>
                 </div>
-            </div>
-        </div>
-                    </div>
+                <div class="process-card">
+                    <div class="process-number">04</div>
+                    <h3>Deploy</h3>
+                    <p>Ship the project with Git/GitHub version control and platforms like Vercel.</p>
                 </div>
-                    </button>
             </div>
         </div>
     </section>
 
+    <!-- EDUCATION -->
+    <section class="section" id="education">
+        <div class="container">
+            <div class="section-head">
+                <div class="section-kicker">Education</div>
+                <h2 class="section-title">My academic background</h2>
+                <p class="section-subtitle">Building a software engineering foundation, from fundamentals to full-stack application development.</p>
+            </div>
+            <div class="education-list">
+                <article class="education-card">
+                    <div class="education-year">2024 – 2026</div>
+                    <div class="education-icon"><i class="fas fa-graduation-cap"></i></div>
+                    <div class="education-content">
+                        <span class="education-type">HND IN SOFTWARE ENGINEERING</span>
+                        <h3>HND in Software Engineering</h3>
+                        <p class="education-place">Institute of Information Technology, Sri Lanka</p>
+                        <p>Coursework covering OOP, database management systems, software engineering principles, and mobile/web application development. Completed a capstone project spanning full-stack design, from database modelling to deployment.</p>
+                    </div>
+                </article>
+                <article class="education-card">
+                    <div class="education-year">2019 – 2022</div>
+                    <div class="education-icon"><i class="fas fa-school"></i></div>
+                    <div class="education-content">
+                        <span class="education-type">G.C.E. ADVANCED LEVEL</span>
+                        <h3>G.C.E. Advanced Level</h3>
+                        <p class="education-place">Anuradhapura, Sri Lanka</p>
+                        <p>Completed secondary education leading into software engineering studies.</p>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
 
+    <!-- PROJECTS -->
+    <section class="section" id="projects">
+        <div class="container">
+            <div class="section-head">
+                <div class="section-kicker">Selected work</div>
+                <h2 class="section-title">Projects I've built</h2>
+                <p class="section-subtitle">
+                    A mix of full-stack web applications and a cross-platform mobile app, covering the projects listed on my CV.
+                </p>
+            </div>
+
+            <div class="projects-grid">
+
+                <article class="project-card">
+                    <div class="project-image"><i class="fas fa-book-open"></i></div>
+                    <div class="project-content">
+                        <span class="project-tag">WEB APP • MERN</span>
+                        <h3>StoryHub</h3>
+                        <p>
+                            A story management web application for creating, reading, editing, and managing stories,
+                            with authentication and MongoDB Atlas-backed persistence.
+                        </p>
+                        <div class="project-links">
+                            <a class="project-link" href="https://story-hub-frontend.vercel.app/" target="_blank">Live site</a>
+                            <a class="project-link" href="https://github.com/udulee/StoryHub-frontend.git" target="_blank">Frontend repo</a>
+                            <a class="project-link" href="https://github.com/udulee/StoryHub-backend.git" target="_blank">Backend repo</a>
+                        </div>
+                        <div class="project-stack"><b>Stack:</b> MongoDB, Express.js, React, Node.js</div>
+                    </div>
+                </article>
+
+                <article class="project-card">
+                    <div class="project-image"><i class="fas fa-id-card"></i></div>
+                    <div class="project-content">
+                        <span class="project-tag">WEB • REACT</span>
+                        <h3>Personal Portfolio Website</h3>
+                        <p>
+                            A responsive personal portfolio showcasing projects, technical skills, and professional
+                            experience, with smooth navigation and interactive components.
+                        </p>
+                        <div class="project-links">
+                            <a class="project-link" href="https://its-1119-gdse-73-portfolio-69v4.vercel.app" target="_blank">Live site</a>
+                        </div>
+                        <div class="project-stack"><b>Stack:</b> React.js, Vercel</div>
+                    </div>
+                </article>
+
+                <article class="project-card">
+                    <div class="project-image"><i class="fas fa-cash-register"></i></div>
+                    <div class="project-content">
+                        <span class="project-tag">WEB APP • JAVA EE</span>
+                        <h3>Cake Shop POS System</h3>
+                        <p>
+                            A web-based Point of Sale system for managing customers, products, orders, and order
+                            history, integrated with a Spring Boot REST API.
+                        </p>
+                        <div class="project-links">
+                            <a class="project-link" href="https://github.com/udulee/Spring.git" target="_blank">GitHub repo</a>
+                        </div>
+                        <div class="project-stack"><b>Stack:</b> JavaEE, JSP, Servlets, Spring Boot, MySQL, jQuery</div>
+                    </div>
+                </article>
+
+                <article class="project-card">
+                    <div class="project-image"><i class="fas fa-droplet"></i></div>
+                    <div class="project-content">
+                        <span class="project-tag">MOBILE • REACT NATIVE</span>
+                        <h3>AquaFlow</h3>
+                        <p>
+                            A cross-platform mobile app for browsing products, managing carts, placing orders, and
+                            tracking order history for a water plant business.
+                        </p>
+                        <div class="project-links">
+                            <a class="project-link" href="https://github.com/udulee/AquaFlow.git" target="_blank">GitHub repo</a>
+                        </div>
+                        <div class="project-stack"><b>Stack:</b> React Native, Expo, Firebase</div>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section class="section" id="skills">
+        <div class="container">
+            <div class="section-head">
+                <div class="section-kicker">Toolkit</div>
+                <h2 class="section-title">Technical skills</h2>
+            </div>
+
+            <div class="skills-category">
+                <h4>Programming Languages</h4>
+                <div class="skills-grid">
+                    <div class="skill"><i class="fab fa-java"></i> Java</div>
+                    <div class="skill"><i class="fab fa-js"></i> JavaScript</div>
+                    <div class="skill"><i class="fas fa-code"></i> TypeScript</div>
+                    <div class="skill"><i class="fab fa-python"></i> Python</div>
+                    <div class="skill"><i class="fab fa-html5"></i> HTML</div>
+                    <div class="skill"><i class="fab fa-css3-alt"></i> CSS</div>
+                    <div class="skill"><i class="fas fa-database"></i> SQL</div>
+                </div>
+            </div>
+
+            <div class="skills-category">
+                <h4>Frameworks &amp; Libraries</h4>
+                <div class="skills-grid">
+                    <div class="skill"><i class="fas fa-leaf"></i> Spring Boot</div>
+                    <div class="skill"><i class="fab fa-react"></i> React.js</div>
+                    <div class="skill"><i class="fab fa-react"></i> React Native (Expo)</div>
+                    <div class="skill"><i class="fab fa-bootstrap"></i> Bootstrap</div>
+                    <div class="skill"><i class="fas fa-wind"></i> Tailwind CSS</div>
+                    <div class="skill"><i class="fab fa-node-js"></i> Node.js</div>
+                </div>
+            </div>
+
+            <div class="skills-category">
+                <h4>Database, Cloud &amp; Tools</h4>
+                <div class="skills-grid">
+                    <div class="skill"><i class="fas fa-database"></i> MySQL</div>
+                    <div class="skill"><i class="fas fa-fire"></i> Firebase</div>
+                    <div class="skill"><i class="fas fa-leaf"></i> MongoDB</div>
+                    <div class="skill"><i class="fab fa-git-alt"></i> Git &amp; GitHub</div>
+                    <div class="skill"><i class="fas fa-plug"></i> REST APIs</div>
+                    <div class="skill"><i class="fas fa-key"></i> JWT Auth</div>
+                    <div class="skill"><i class="fas fa-vial"></i> Postman</div>
+                    <div class="skill"><i class="fab fa-figma"></i> Figma (basic)</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section" id="contact">
+        <div class="container">
+            <div class="contact-box">
+                <div>
+                    <div class="section-kicker">Let's work together</div>
+                    <h2 class="section-title">Looking for an internship?</h2>
+                    <p>
+                        I'm open to Software Developer internship opportunities, collaborative projects, and
+                        chances to learn and grow with an engineering team.
+                    </p>
+
+                    <div class="contact-info">
+                        <a href="mailto:uduleenayanamali@gmail.com">
+                            <i class="far fa-envelope"></i>
+                            uduleenayanamali@gmail.com
+                        </a>
+                        <a href="https://wa.me/94714725140" target="_blank">
+                            <i class="fab fa-whatsapp"></i>
+                            WhatsApp
+                        </a>
+                        <a href="https://github.com/udulee" target="_blank">
+                            <i class="fab fa-github"></i>
+                            GitHub
+                        </a>
+                        <a href="https://www.linkedin.com/in/udulee-nayanamali" target="_blank">
+                            <i class="fab fa-linkedin-in"></i>
+                            LinkedIn
+                        </a>
+                    </div>
+                </div>
+
+                <form class="contact-form" id="contact-form">
+                    <input id="name" type="text" placeholder="Your name" required>
+                    <input id="email" type="email" placeholder="Your email" required>
+                    <textarea id="message" placeholder="Tell me about the opportunity..." required></textarea>
+                    <button type="submit">
+                        Send via WhatsApp <i class="fab fa-whatsapp"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    © 2026 Udulee Nayanamali · Software Developer Portfolio
+</footer>
 
 <script>
     const menuToggle = document.getElementById("menu-toggle");
@@ -85,12 +807,32 @@
 
     menuToggle.addEventListener("click", () => {
         navLinks.classList.toggle("active");
+        menuToggle.textContent = navLinks.classList.contains("active") ? "✕" : "☰";
+    });
+
+    document.querySelectorAll(".nav-links a").forEach(link => {
+        link.addEventListener("click", () => {
+            navLinks.classList.remove("active");
+            menuToggle.textContent = "☰";
         });
+    });
+
+    document.getElementById("contact-form").addEventListener("submit", function(e) {
+        e.preventDefault();
+
+        const name = document.getElementById("name").value.trim();
         const email = document.getElementById("email").value.trim();
         const message = document.getElementById("message").value.trim();
 
+        const text =
+            "Hi Udulee!%0A%0A" +
+            "Name: " + encodeURIComponent(name) + "%0A" +
+            "Email: " + encodeURIComponent(email) + "%0A" +
+            "Message: " + encodeURIComponent(message);
 
+        window.open("https://wa.me/94714725140?text=" + text, "_blank");
     });
 </script>
+
 </body>
 </html>
